@@ -15,6 +15,7 @@ const AddproductForm = ({user}) => {
       
     }
   return (
+    <>
     <form onSubmit={handleSubmit} className='w-full mx-auto max-w-xl'>
         <div className='flex flex-col sm:flex-row gap-2 justify-center item-center'>
           <Input
@@ -36,6 +37,10 @@ const AddproductForm = ({user}) => {
         </Button>
         </div>
     </form>
+
+    {/* model for the login */}
+     
+    </>
   )
 }
 
