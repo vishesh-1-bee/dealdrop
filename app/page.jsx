@@ -1,12 +1,15 @@
-import AddproductForm from "@/components/ui/AddproductForm";
-import { Button } from "@/components/ui/button";
-import { Shield , Rabbit, Bell ,  LogIn  } from "lucide-react";
+import AuthButton from "@/components/AuthButton";
+import { Shield, Rabbit, Bell } from "lucide-react";
 import Image from "next/image";
+import { createClient } from "@/lib/server.js";
 
-export default function Home() {
-  const user = null;
+export default async function Home() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
   const product = [];
-  
+
   const FEATURES = [
     {
       icon: Rabbit,
@@ -29,51 +32,46 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-linear-br from-orange-300 via-red-200 to-orange-300">
       <header className="bg-white/80 backdrop-blur-sm border-b border-gray-200 sticky top-0 z-10 ">
-      <div className="max-w-7xl mx-auto px-2 py-4 flex items-center justify-between">
-        <div className="flex item-center gap-3">
+        <div className="max-w-7xl mx-auto px-2 py-4 flex items-center justify-between">
+          <div className="flex item-center gap-3">
             <Image
-            src={"/logo.png"}
-            alt="logo"
-            width={600}
-            height={200}
-            className="h-10 w-auto"
+              src={"/logo.png"}
+              alt="logo"
+              width={600}
+              height={200}
+              className="h-10 w-auto"
             />
+          </div>
+          {/* auth button */}
+          <AuthButton user={user} />
         </div>
-        {/* auth button */}
-         <Button variant="outline" size="sm"
-         className="rounded-lg cursor-pointer px-4 py-2 bg-orange-500 hover:bg-orange-600">
-          < LogIn  className="h-4 w-4"/>
-          Sign in</Button>
-      </div>
 
       </header>
       <section className="py-20 px-4">
         <div className="max-w-7xl mx-auto text-center">
           <div
-          className="inline-flex item-center gap-3 bg-orange-100 text-orange-500 px-6 py-2 rounded-full text-sm font-medium mb-7">
-          Track prices like a pro for free
+            className="inline-flex item-center gap-3 bg-orange-100 text-orange-500 px-6 py-2 rounded-full text-sm font-medium mb-7">
+            Track prices like a pro for free
           </div>
           <h2 className="text-5xl font-bold text-gray-900 mb-4 tracking-tight">Never miss a pricedrop</h2>
           <p className=" text-muted-foreground max-w-2xl mb-12 mx-auto text-gray-600">
             Never miss a drop again. DealDrop tracks prices for you 24/7, whether you're shopping on Amazon, Flipkart, or any other major retailer.
           </p>
 
-          {/* product form */}
 
-         <AddproductForm user={user}/>
- 
+
           {/* features */}
-          {product.length ===0 &&(
+          {product.length === 0 && (
             <div className="grid md:grid-cols-3 max-w-4xl grid-cols-1 gap-8 mx-auto mt-16">
-              {FEATURES.map(({icon:Icon , title , description})=>(
+              {FEATURES.map(({ icon: Icon, title, description }) => (
                 <div key={title} className="bg-white/60 backdrop-blur-md border border-orange-200 px-6 py-8 rounded-3xl text-center">
                   <div className="w-12 h-12 bg-orangr-400/20 rounded-xl flex items-center justify-center mx-auto mb-4">
-                    <Icon className=" h-8 w-8 text-orange-500"/>
+                    <Icon className=" h-8 w-8 text-orange-500" />
                   </div>
                   <h3 className="text-2xl font-semibold text-gray-900 mb-2">{title}</h3>
                   <p className="text-gray-600 text-sm">{description}</p>
-                  </div>
-                  
+                </div>
+
 
               ))}
             </div>
@@ -81,7 +79,7 @@ export default function Home() {
           )}
         </div>
       </section>
-      
+
 
     </main>
   );
