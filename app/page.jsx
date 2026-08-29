@@ -80,6 +80,16 @@ export default async function Home() {
         </div>
       </section>
 
+      {user && product.length ===0 && (
+        <section className="py-20 px-4">
+          <div className="max-w-7xl mx-auto text-center">
+            <h2 className="text-5xl font-bold text-gray-900 mb-4 tracking-tight">Add your first product</h2>
+            <p className=" text-muted-foreground max-w-2xl mb-12 mx-auto text-gray-600">
+              Never miss a drop again. DealDrop tracks prices for you 24/7, whether you're shopping on Amazon, Flipkart, or any other major retailer.
+            </p>
+          </div>
+        </section>
+      )}
 
     </main>
   );
