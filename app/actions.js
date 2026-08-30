@@ -28,6 +28,7 @@ export async function addProducts(fornData) {
         return{error:"unauthorized"}
     }
     // now scrape the dta with firecrawal
+
     const productData = await scrapedata(url);
     if (!productData.currentPrice || !productData.productName) {
         console.log(productData , "productdata");
@@ -37,7 +38,7 @@ export async function addProducts(fornData) {
     
     
   } catch (error) {
-    
+    return {error: error.message}
   }
 
 }
