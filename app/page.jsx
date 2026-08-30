@@ -2,6 +2,7 @@ import AuthButton from "@/components/AuthButton";
 import { Shield, Rabbit, Bell } from "lucide-react";
 import Image from "next/image";
 import { createClient } from "@/lib/server.js";
+import AddproductForm from "@/components/AddproductForm";
 
 export default async function Home() {
   const supabase = await createClient();
@@ -58,7 +59,7 @@ export default async function Home() {
             Never miss a drop again. DealDrop tracks prices for you 24/7, whether you're shopping on Amazon, Flipkart, or any other major retailer.
           </p>
 
-
+          <AddproductForm user={user} />
 
           {/* features */}
           {product.length === 0 && (
