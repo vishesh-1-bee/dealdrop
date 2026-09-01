@@ -3,13 +3,15 @@ import { Shield, Rabbit, Bell } from "lucide-react";
 import Image from "next/image";
 import { createClient } from "@/lib/server.js";
 import AddproductForm from "@/components/AddproductForm";
+import { getProducts } from "./actions";
+import ProductCard from "@/components/ProductCard";
 
 export default async function Home() {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  const product = [];
+  const product = user?await getProducts():[]
 
   const FEATURES = [
     {
@@ -81,6 +83,23 @@ export default async function Home() {
         </div>
       </section>
 
+     {user && product.length> 0 &&(
+      <section className="ma-w-7xl mx-auto pb-20 px-4">
+        <div className="flex flex-col md:flex-row justify-between item-center mb-6 px-9">
+           <h3 className="text-2xl font-semibold text-gray-900">Your tracked products</h3> 
+           <span className="text-sm text-grey-500">
+            {product.length} {product.length === 1 ?"product":"products"}
+            </span>  
+        </div>
+
+        {/* //render the products */}
+        <div className="grid gap-6 md:grid-cols-2 items-start">
+          {product.map((product)=> <ProductCard key={product.id} product={product}/>
+          )}
+
+        </div>
+      </section>
+     ) }
       {user && product.length ===0 && (
         <section className="py-20 px-4">
           <div className="max-w-7xl mx-auto text-center">
