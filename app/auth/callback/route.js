@@ -13,7 +13,6 @@ export async function GET(request) {
 
     if (error) {
       console.error("Auth callback error:", error.message);
-      logError("Auth callback error:", error.message);
 
       return NextResponse.redirect(
         new URL("/auth/auth-code-error", request.url)

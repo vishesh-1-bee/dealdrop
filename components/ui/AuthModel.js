@@ -10,7 +10,7 @@ import {
     DialogTrigger,
 } from "@/components/ui/dialog"
 import { createClient } from "@/lib/client.js";
-import { Button } from "@base-ui/react";
+import { Button } from "@/components/ui/button";
 
 
 export function AuthModel({ isOpen, onClose }) {
@@ -43,10 +43,8 @@ export function AuthModel({ isOpen, onClose }) {
                     >
                         Continue with Google
                     </Button>
-                     
                 </div>
             </DialogContent>
-
         </Dialog>
     )
 }
